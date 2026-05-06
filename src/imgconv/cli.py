@@ -74,6 +74,7 @@ def cli(ctx, verbose, quiet):
 @click.option("--contrast", type=float, callback=_op_callback("contrast"), expose_value=False, is_eager=False, help="Contrast factor.")
 @click.option("--saturation", type=float, callback=_op_callback("saturation"), expose_value=False, is_eager=False, help="Saturation factor.")
 @click.option("--sharpen", is_flag=True, callback=_op_callback("sharpen"), expose_value=False, is_eager=False, help="Apply sharpening.")
+@click.option("--edge-sharpen", type=int, default=None, callback=_op_callback("edge_sharpen"), expose_value=False, is_eager=False, help="Aggressive edge sharpening (number of passes, e.g. 1-3).")
 @click.option("--blur", type=float, callback=_op_callback("blur"), expose_value=False, is_eager=False, help="Gaussian blur radius.")
 @click.option("--grayscale", is_flag=True, callback=_op_callback("grayscale"), expose_value=False, is_eager=False, help="Convert to grayscale.")
 @click.pass_context
@@ -345,7 +346,7 @@ def _build_operations(op_tuples: list[tuple[str, Any]]) -> list:
         return []
 
     from .transform import Resize, Crop, Rotate, Flip
-    from .edit import Brightness, Contrast, Saturation, Sharpen, Blur, Grayscale
+    from .edit import Brightness, Contrast, Saturation, Sharpen, EdgeSharpen, Blur, Grayscale
 
     builders = {
         "resize": Resize.from_string,
@@ -356,6 +357,7 @@ def _build_operations(op_tuples: list[tuple[str, Any]]) -> list:
         "contrast": Contrast,
         "saturation": Saturation,
         "sharpen": lambda _: Sharpen(),
+        "edge_sharpen": EdgeSharpen,
         "blur": Blur,
         "grayscale": lambda _: Grayscale(),
     }

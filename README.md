@@ -137,6 +137,7 @@ imgconv inspect "*.png" --json
 | `--contrast` | Factor (1.0 = unchanged) |
 | `--saturation` | Factor (1.0 = unchanged) |
 | `--sharpen` | Apply UnsharpMask |
+| `--edge-sharpen` | Denoise + posterize for clean SVG edges (level 2-8, lower = sharper) |
 | `--blur` | Gaussian blur radius |
 | `--grayscale` | Convert to grayscale |
 | `--trace` | SVG vectorization: `polygon`, `spline`, or `pixel` |
@@ -188,5 +189,8 @@ pre-commit install
 ```
 
 ## License
+
+MIT
+# License
 
 MIT

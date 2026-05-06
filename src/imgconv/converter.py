@@ -125,12 +125,12 @@ def _trace_to_svg(img: Image.Image, output_path: Path, mode: str = "spline") -> 
         },
         "polygon": {
             "mode": "polygon",
-            "filter_speckle": 2,
+            "filter_speckle": 4,
             "color_precision": 8,
             "corner_threshold": 90,
-            "length_threshold": 2.0,
+            "length_threshold": 1.0,
             "splice_threshold": 90,
-            "path_precision": 5,
+            "path_precision": 8,
         },
         "pixel": {
             "mode": "polygon",

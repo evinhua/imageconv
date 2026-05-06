@@ -3,7 +3,7 @@
 import pytest
 from PIL import Image
 
-from imgconv.edit import Brightness, Contrast, Saturation, Sharpen, Blur, Grayscale
+from imgconv.edit import Brightness, Contrast, Saturation, Sharpen, EdgeSharpen, Blur, Grayscale
 
 
 @pytest.fixture
@@ -51,6 +51,17 @@ class TestBlur:
     def test_invalid_radius(self, rgb_img):
         with pytest.raises(ValueError):
             Blur(0)(rgb_img)
+
+
+class TestEdgeSharpen:
+    def test_default_level(self, rgb_img):
+        result = EdgeSharpen()(rgb_img)
+        assert result.size == rgb_img.size
+        assert result.mode == "RGB"
+
+    def test_custom_level(self, rgb_img):
+        result = EdgeSharpen(level=4)(rgb_img)
+        assert result.size == rgb_img.size
 
 
 class TestGrayscale:

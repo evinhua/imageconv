@@ -50,6 +50,25 @@ class Sharpen:
 
 
 @dataclass
+class EdgeSharpen:
+    """Prepare image for clean SVG tracing: denoise + increase contrast + posterize.
+
+    The level controls color quantization (2-8). Lower = fewer colors = cleaner edges.
+    """
+
+    level: int = 6
+
+    def __call__(self, img: Image.Image) -> Image.Image:
+        # Median filter removes noise while keeping edges intact
+        img = img.filter(ImageFilter.MedianFilter(size=3))
+        # Boost contrast to make edges more distinct
+        img = ImageEnhance.Contrast(img).enhance(1.5)
+        # Posterize reduces color bands, giving the tracer cleaner regions
+        img = ImageOps.posterize(img.convert("RGB"), max(2, min(8, self.level)))
+        return img
+
+
+@dataclass
 class Blur:
     """Apply Gaussian blur with given radius."""
 
